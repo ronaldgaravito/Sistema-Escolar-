@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+    <nav th:replace="~{layout :: nav}"></nav>
+
+    <div class="container container-content py-5">
+        <div class="glass-card shadow-lg mx-auto form-container-large">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0" th:text="${titulo}">Nuevo Registro de Tercero</h2>
+                <a th:href="@{/terceros}" class="btn btn-outline-secondary btn-sm">
+                    <i class="fas fa-arrow-left me-1"></i>Regresar
+                </a>
+            </div>
+            <form th:action="@{/terceros/guardar}" th:object="${tercero}" method="post" class="needs-validation">
+                <div class="row g-3">
+                    <!-- ID Manual para evitar problemas de secuencia -->
+                    <div class="col-md-4">
+                        <label for="id_show" class="form-label small fw-bold text-muted text-uppercase">ID Registro</label>
+                        <input type="number" step="1" th:field="*{id}" class="form-control" id="id_show" required 
+                               placeholder="Ej: 1" th:readonly="*{id != null}" />
+                        <div class="form-text small" th:if="*{id == null}">Ingresa un número único.</div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="tipoDoc" class="form-label small fw-bold text-muted text-uppercase">Tipo Doc</label>
+                        <select th:field="*{tipoDoc}" class="form-select" id="tipoDoc">
+                            <option value="CC">Cédula de C. (CC)</option>
+                            <option value="TI">Tarjeta Identidad (TI)</option>
+                            <option value="CE">Cédula Extr. (CE)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="nroDoc" class="form-label small fw-bold text-muted text-uppercase">Número de Documento</label>
+                        <input type="text" th:field="*{nroDoc}" class="form-control" id="nroDoc" required placeholder="1234567" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="nombres" class="form-label small fw-bold text-muted text-uppercase">Nombres</label>
+                        <input type="text" th:field="*{nombres}" class="form-control" id="nombres" required placeholder="Ej: Juan" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="apellidos" class="form-label small fw-bold text-muted text-uppercase">Apellidos</label>
+                        <input type="text" th:field="*{apellidos}" class="form-control" id="apellidos" required placeholder="Ej: Perez" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="genero" class="form-label small fw-bold text-muted text-uppercase">Género</label>
+                        <select th:field="*{genero}" class="form-select" id="genero">
+                            <option value="M">Masculino</option>
+                            <option value="F">Femenino</option>
+                            <option value="O">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="tipo" class="form-label small fw-bold text-muted text-uppercase">Tipo de Tercero</label>
+                        <select th:field="*{tipo}" class="form-select" id="tipo">
+                            <option value="0">Estudiante</option>
+                            <option value="1">Profesor</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="movil" class="form-label small fw-bold text-muted text-uppercase">Teléfono Móvil</label>
+                        <input type="text" th:field="*{movil}" class="form-control" id="movil" placeholder="321..." />
+                    </div>
+
+                    <div class="col-12 mt-4 text-center">
+                        <button type="submit" class="btn btn-primary d-inline-flex align-items-center justify-content-center">
+                            <i class="fas fa-save me-2"></i>Guardar Cambios
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts from layout -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

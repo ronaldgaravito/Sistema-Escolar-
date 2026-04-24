@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo} ?: 'Sistema de Gestión Académica'">Sistema de Gestión Académica</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Styles -->
+    <link th:href="@{/css/styles.css}" rel="stylesheet">
+
+    <!-- Script Global de Búsqueda -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.querySelector('input[name="buscar"]')) return;
+
+            let containers = document.querySelectorAll('.table-responsive');
+            containers.forEach(container => {
+                let table = container.querySelector('table');
+                if (!table) return;
+
+                let searchDiv = document.createElement('div');
+                searchDiv.className = 'mb-3 d-flex justify-content-end';
+                searchDiv.innerHTML = `
+                    <div class="input-group shadow-sm" style="max-width: 300px; border-radius: 8px; overflow: hidden;">
+                        <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-primary opacity-50"></i></span>
+                        <input type="text" class="form-control border-start-0 ps-0" placeholder="Buscar rápido..." style="box-shadow: none;">
+                    </div>
+                `;
+                
+                container.parentNode.insertBefore(searchDiv, container);
+
+                let input = searchDiv.querySelector('input');
+                input.addEventListener('keyup', function() {
+                    let filter = this.value.toLowerCase();
+                    let rows = table.querySelectorAll('tbody tr');
+                    
+                    rows.forEach(row => {
+                        let cell = row.querySelector('td');
+                        if (cell && cell.hasAttribute('colspan') && cell.getAttribute('colspan') >= 2) return;
+
+                        let text = row.textContent.toLowerCase();
+                        row.style.display = text.includes(filter) ? '' : 'none';
+                    });
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <!-- alerts removed -->
+    <nav th:fragment="nav" class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-graduation-cap me-2"></i>GESTIÓN ACADÉMICA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/terceros"><i class="fas fa-users me-1"></i> Terceros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/asignaturas"><i class="fas fa-book me-1"></i> Asignaturas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/programas"><i class="fas fa-university me-1"></i> Programas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/pensums"><i class="fas fa-file-invoice me-1"></i> Pensums</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/cursos"><i class="fas fa-calendar-check me-1"></i> Cursos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/historias"><i class="fas fa-history me-1"></i> Historias</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/prematriculas"><i class="fas fa-clipboard-list me-1"></i> Prematrículas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="/terc-pensums" style="color: var(--primary) !important;"><i class="fas fa-user-graduate me-1"></i> Asig. Pensum</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasAnyRole('ADMIN', 'STUDENT')">
+                        <a class="nav-link text-info fw-bold" href="/auditorias"><i class="fas fa-search me-1"></i> Auditoría</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasRole('STUDENT')">
+                        <span class="nav-link text-warning fw-bold"><i class="fas fa-eye me-1"></i> Modo lectura</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-danger" href="/logout"><i class="fas fa-sign-out-alt me-1"></i> Salir</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
